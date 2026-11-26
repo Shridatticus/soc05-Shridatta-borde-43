@@ -1,0 +1,40 @@
+#include<iostream>
+#include<string>
+using namespace std;
+
+class Person
+{
+    private:
+    int age;
+    string name;
+
+    public:
+    void eat()
+    {
+        cout<<"The person is eating Painkillers"<<endl;
+    }
+};
+
+class Doctor: public Person
+{
+    private:
+    int age;
+    string name;
+
+    public:
+    void eat()
+    {
+        cout<<"His knees was hurt"<<endl;
+    }
+};
+
+int main()
+{
+    Person p;
+    p.eat();
+
+    Doctor d;
+    d.eat();
+
+    return 0;
+}
