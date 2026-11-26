@@ -1,0 +1,31 @@
+#include<iostream>
+using namespace std;
+
+class Person
+{
+    public:
+    virtual void walk()
+    {
+        cout<<"He is walking in the park "<<endl;
+    }
+};
+
+class Student: public Person
+{
+    public:
+    void walk()
+    {
+        cout<<"He is walking with his friend"<<endl;
+    }
+};
+
+int main()
+{
+    Person *ptr;
+    Student s;
+
+    ptr=&s;
+    ptr->walk();
+
+    return 0;
+}
