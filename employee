@@ -1,0 +1,40 @@
+#include <iostream>
+using namespace std;
+
+class Employee {
+    int id;
+    float salary, bonus;
+
+public:
+    Employee() {
+        id = 0;
+        salary = 0;
+        bonus = 0;
+    }
+
+    Employee(int i, float s, float b) {
+        id = i;
+        salary = s;
+        bonus = b;
+    }
+
+    void display() {
+        cout << "\nEmployee ID: " << id;
+        cout << "\nTotal Salary: " << salary + bonus;
+    }
+};
+
+int main() {
+    Employee e1;
+
+    int id;
+    float salary, bonus;
+
+    cout << "Enter ID, Salary and Bonus: ";
+    cin >> id >> salary >> bonus;
+
+    Employee e2(id, salary, bonus);
+    e2.display();
+
+    return 0;
+}
