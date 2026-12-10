@@ -1,0 +1,60 @@
+#include <iostream>
+using namespace std;
+
+int main() {
+    int choice;
+
+    cout << "1. Division";
+    cout << "\n2. Bank Withdrawal";
+    cout << "\nEnter Choice: ";
+    cin >> choice;
+
+    try {
+        if (choice == 1) {
+            float a, b;
+
+            cout << "Enter Two Numbers: ";
+            cin >> a >> b;
+
+            if (b == 0)
+                throw 0;
+
+            cout << "Result = " << a / b;
+        }
+        else if (choice == 2) {
+            float balance, amount;
+
+            cout << "Enter Balance and Amount: ";
+            cin >> balance >> amount;
+
+            if (amount <= 0)
+                throw "Invalid Amount";
+
+            if (amount > balance)
+                throw 1.0;
+
+            cout << "Remaining Balance = " << balance - amount;
+        }
+        else {
+            throw 'c';
+        }
+    }
+
+    catch (int) {
+        cout << "Error: Division by Zero";
+    }
+
+    catch (double) {
+        cout << "Error: Insufficient Balance";
+    }
+
+    catch (const char* message) {
+        cout << "Error: " << message;
+    }
+
+    catch (...) {
+        cout << "Invalid Choice";
+    }
+
+    return 0;
+}
