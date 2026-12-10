@@ -1,0 +1,43 @@
+#include <iostream>
+using namespace std;
+
+class Shape {
+public:
+    virtual void area() {
+        cout << "General Shape" << endl;
+    }
+
+    virtual ~Shape() {
+    }
+};
+
+class Circle : public Shape {
+public:
+    void area() override {
+        float r = 5;
+        cout << "Circle Area = " << 3.14 * r * r << endl;
+    }
+};
+
+class Square : public Shape {
+public:
+    void area() override {
+        float side = 4;
+        cout << "Square Area = " << side * side << endl;
+    }
+};
+
+int main() {
+    Circle c;
+    Square s;
+
+    Shape *ptr;
+
+    ptr = &c;
+    ptr->area();
+
+    ptr = &s;
+    ptr->area();
+
+    return 0;
+}
