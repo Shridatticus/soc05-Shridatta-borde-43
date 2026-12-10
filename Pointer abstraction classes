@@ -1,0 +1,35 @@
+#include <iostream>
+using namespace std;
+
+class Shape {
+public:
+    virtual void calculateArea() = 0;
+
+    virtual ~Shape() {
+    }
+};
+
+class Rectangle : public Shape {
+    float length, breadth;
+
+public:
+    Rectangle& setDimensions(float length, float breadth) {
+        this->length = length;
+        this->breadth = breadth;
+        return *this;
+    }
+
+    void calculateArea() override {
+        cout << "Area = " << length * breadth << endl;
+    }
+};
+
+int main() {
+    Rectangle r;
+    Rectangle *ptr = &r;
+
+    ptr->setDimensions(5, 4);
+    ptr->calculateArea();
+
+    return 0;
+}
